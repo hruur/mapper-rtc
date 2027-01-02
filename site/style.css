@@ -61,6 +61,38 @@ a {
   margin: 0;
 }
 
+.atalhos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.atalhos a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid var(--azul);
+  border-radius: 8px;
+  font-weight: 600;
+  padding: 7px 16px;
+  text-decoration: none;
+}
+
+.atalhos a:hover {
+  background: var(--cinza-claro);
+}
+
+.atalhos .github {
+  background: #24292f;
+  border-color: #24292f;
+  color: #ffffff;
+}
+
+.atalhos .github:hover {
+  background: #000000;
+}
+
 section {
   margin-bottom: 36px;
 }
