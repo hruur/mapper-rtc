@@ -24,7 +24,7 @@ A API adota uma **arquitetura de dados em memória**, as informações são lida
 
 ### Endpoints
 
-Todos os endpoints usam o método `GET` e respondem em json. A rota raiz abre uma página que explica o projeto e permite testar os endpoints direto no navegador.
+Todos os endpoints usam o método `GET` e respondem em json. A rota raiz abre uma página que explica o projeto e permite testar os endpoints direto no navegador. A documentação interativa fica em `/docs`, e a versão para leitura, em `/redoc`.
 
 | Endpoint | O que retorna | Formatos aceitos |
 | :--- | :--- | :--- |

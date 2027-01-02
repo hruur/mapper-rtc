@@ -9,7 +9,13 @@ from app.services.codes import normalize_lc116_code
 router = APIRouter()
 
 
-@router.get("/{version}/lc116", response_model=list[Lc116ItemSummary])
+@router.get(
+    "/{version}/lc116",
+    response_model=list[Lc116ItemSummary],
+    summary="Lista os subitens da LC 116",
+    description="O parâmetro search filtra pela descrição, com 3 letras ou mais, sem diferenciar acentos.",
+    responses={"4XX": {"description": "400: busca com menos de 3 letras. 404: versão não encontrada."}},
+)
 def list_lc116_items(version: str, search: str | None = None):
     check_version(version)
 
@@ -24,7 +30,13 @@ def list_lc116_items(version: str, search: str | None = None):
     return loader.list_lc116_items(version, search)
 
 
-@router.get("/{version}/lc116/{code}", response_model=CorrelationResponse)
+@router.get(
+    "/{version}/lc116/{code}",
+    response_model=CorrelationResponse,
+    summary="Consulta um subitem da LC 116",
+    description="Retorna as NBS, os cIndOp e os cClassTrib do subitem. Formatos aceitos: 01.01, 1.01, 0101 ou 99.01.01.",
+    responses={"4XX": {"description": "400: código inválido. 404: versão ou código não encontrado."}},
+)
 def get_lc116_item(version: str, code: str):
     check_version(version)
 

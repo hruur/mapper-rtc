@@ -8,7 +8,13 @@ from app.services.codes import normalize_six_digit_code
 router = APIRouter()
 
 
-@router.get("/{version}/cclasstrib/{code}", response_model=ClassTribResponse)
+@router.get(
+    "/{version}/cclasstrib/{code}",
+    response_model=ClassTribResponse,
+    summary="Consulta um cClassTrib",
+    description="Retorna onde a classificação tributária é usada. Formatos aceitos: 000001 ou 1.",
+    responses={"4XX": {"description": "400: código inválido. 404: versão ou código não encontrado."}},
+)
 def get_class_trib(version: str, code: str):
     check_version(version)
 
