@@ -22,7 +22,7 @@ async def lifespan(app: FastAPI):
 app = FastAPI(
     title="Mapper RTC",
     description="API REST que relaciona os subitens da LC 116 aos códigos NBS, cIndOp e cClassTrib da Reforma Tributária do Consumo.",
-    version="v1.0.1",
+    version="v1.1.0",
     lifespan=lifespan,
 )
 
